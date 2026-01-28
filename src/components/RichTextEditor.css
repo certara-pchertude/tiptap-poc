@@ -1,0 +1,452 @@
+/* CSS Variables - defined at root for tippy.js popups */
+:root {
+  --editor-bg: #1a1b1e;
+  --editor-border: #2d2e32;
+  --editor-text: #e4e5e7;
+  --editor-muted: #6b6e76;
+  --accent-primary: #7c3aed;
+  --accent-secondary: #a78bfa;
+  --mention-bg: rgba(124, 58, 237, 0.2);
+  --mention-text: #a78bfa;
+  --menu-bg: #242529;
+  --menu-hover: #2d2e32;
+  --menu-active: #7c3aed;
+}
+
+/* Editor Container */
+.rich-text-editor {
+  background: var(--editor-bg);
+  border: 1px solid var(--editor-border);
+  border-radius: 12px;
+  overflow: visible;
+  font-family: 'Söhne', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Menu Bar */
+.editor-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 12px;
+  background: var(--menu-bg);
+  border-bottom: 1px solid var(--editor-border);
+  border-radius: 12px 12px 0 0;
+  overflow: visible;
+}
+
+/* Editor Content Wrapper */
+.editor-content-wrapper {
+  position: relative;
+}
+
+.toolbar-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--menu-bg);
+  border: 1px solid var(--editor-border);
+  border-radius: 6px;
+  color: var(--editor-muted);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  opacity: 0.7;
+}
+
+.toolbar-toggle:hover {
+  background: var(--accent-primary);
+  color: white;
+  border-color: var(--accent-primary);
+  opacity: 1;
+}
+
+.editor-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--editor-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.editor-menu button:hover:not(:disabled) {
+  background: var(--menu-hover);
+  color: var(--editor-text);
+}
+
+.editor-menu button.is-active {
+  background: var(--menu-active);
+  color: white;
+}
+
+.editor-menu button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.menu-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--editor-border);
+  margin: 4px 8px;
+  align-self: center;
+}
+
+/* Editor Content */
+.editor-content {
+  padding: 20px 24px;
+  min-height: 200px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.editor-content .tiptap {
+  outline: none;
+  color: var(--editor-text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.editor-content .tiptap > * + * {
+  margin-top: 0.75em;
+}
+
+.editor-content .tiptap p.is-editor-empty:first-child::before {
+  content: 'Start typing... Use @ to mention someone';
+  color: var(--editor-muted);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Typography */
+.editor-content .tiptap h1,
+.editor-content .tiptap h2,
+.editor-content .tiptap h3 {
+  line-height: 1.3;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  color: var(--editor-text);
+}
+
+.editor-content .tiptap h1 {
+  font-size: 2em;
+  font-weight: 700;
+}
+
+.editor-content .tiptap h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+}
+
+.editor-content .tiptap h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+}
+
+.editor-content .tiptap strong {
+  font-weight: 600;
+}
+
+.editor-content .tiptap code {
+  background: rgba(124, 58, 237, 0.15);
+  color: var(--accent-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.9em;
+}
+
+.editor-content .tiptap pre {
+  background: #0d0d0f;
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.editor-content .tiptap pre code {
+  background: none;
+  padding: 0;
+  color: var(--editor-text);
+  font-size: 13px;
+}
+
+.editor-content .tiptap blockquote {
+  border-left: 3px solid var(--accent-primary);
+  padding-left: 16px;
+  margin-left: 0;
+  color: var(--editor-muted);
+  font-style: italic;
+}
+
+.editor-content .tiptap ul,
+.editor-content .tiptap ol {
+  padding-left: 24px;
+}
+
+.editor-content .tiptap li {
+  margin: 4px 0;
+}
+
+.editor-content .tiptap hr {
+  border: none;
+  border-top: 1px solid var(--editor-border);
+  margin: 24px 0;
+}
+
+/* Mentions */
+.mention {
+  background: var(--mention-bg);
+  color: var(--mention-text);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.mention:hover {
+  background: rgba(124, 58, 237, 0.35);
+}
+
+/* Mention List Dropdown */
+.mention-list {
+  background: var(--menu-bg);
+  border: 1px solid var(--editor-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  min-width: 200px;
+}
+
+.mention-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  color: var(--editor-text);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.mention-list-item:hover,
+.mention-list-item.is-selected {
+  background: var(--menu-hover);
+}
+
+.mention-list-item.is-selected {
+  background: rgba(124, 58, 237, 0.2);
+}
+
+.mention-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  border-radius: 50%;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mention-name {
+  flex: 1;
+}
+
+.mention-list-empty {
+  padding: 12px 14px;
+  color: var(--editor-muted);
+  font-size: 14px;
+}
+
+/* Editor Hint */
+.editor-hint {
+  padding: 12px 24px;
+  background: var(--menu-bg);
+  border-top: 1px solid var(--editor-border);
+  border-radius: 0 0 12px 12px;
+  color: var(--editor-muted);
+  font-size: 13px;
+}
+
+.editor-hint code {
+  background: rgba(124, 58, 237, 0.2);
+  color: var(--accent-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Scrollbar */
+.editor-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.editor-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editor-content::-webkit-scrollbar-thumb {
+  background: var(--editor-border);
+  border-radius: 4px;
+}
+
+.editor-content::-webkit-scrollbar-thumb:hover {
+  background: var(--editor-muted);
+}
+
+/* Tippy tooltip reset */
+.tippy-box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.tippy-content {
+  padding: 0 !important;
+}
+
+/* Symbol Picker */
+.symbol-picker {
+  position: relative;
+}
+
+.symbol-picker > button {
+  font-size: 16px !important;
+}
+
+.symbol-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  background: var(--menu-bg);
+  border: 1px solid var(--editor-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  min-width: 320px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.symbol-search {
+  padding: 4px 4px 8px;
+  position: sticky;
+  top: 0;
+  background: var(--menu-bg);
+  z-index: 1;
+}
+
+.symbol-search-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--editor-bg);
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  color: var(--editor-text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.symbol-search-input::placeholder {
+  color: var(--editor-muted);
+}
+
+.symbol-search-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.symbol-no-results {
+  padding: 20px;
+  text-align: center;
+  color: var(--editor-muted);
+  font-size: 14px;
+}
+
+.symbol-category {
+  margin-bottom: 12px;
+}
+
+.symbol-category:last-child {
+  margin-bottom: 0;
+}
+
+.symbol-category-name {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--editor-muted);
+  padding: 8px 8px 6px;
+}
+
+.symbol-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+}
+
+.symbol-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--editor-text);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.symbol-button:hover {
+  background: var(--accent-primary);
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Symbol dropdown scrollbar */
+.symbol-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.symbol-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.symbol-dropdown::-webkit-scrollbar-thumb {
+  background: var(--editor-border);
+  border-radius: 3px;
+}
+
+.symbol-dropdown::-webkit-scrollbar-thumb:hover {
+  background: var(--editor-muted);
+}
